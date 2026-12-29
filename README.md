@@ -1,6 +1,18 @@
 # Orbitech SBOM Vulnerability and License Check
 
-Scan your software dependencies for known vulnerabilities, license issues, and missing SBOM information. This action reads **CycloneDX** or **SPDX** software bills of materials (SBOMs), checks dependencies against known vulnerability data from OSV, evaluates license compliance, and scores NTIA SBOM completeness. You do not need an existing SBOM: the action can export one from your GitHub repository automatically.
+Add software supply chain security checks to your GitHub workflows. SbomShield reads **CycloneDX** and **SPDX** software bills of materials (SBOMs), finds known vulnerabilities in your dependencies using OSV data, and evaluates their licenses against your policy. It also checks **NTIA SBOM** completeness, scoring which **NTIA minimum elements** are present in your file. This score is not NTIA certification or endorsement.
+
+**Automatic SBOM export** retrieves an SPDX file from your repository's GitHub dependency graph if you don't provide your own SBOM.
+
+**Free trial:** Each GitHub owner (user or organization) gets **25 free checks as a lifetime total**, shared across both Orbitech Actions. No card or signup required. These free checks do not cover Supplier Check.
+
+**Upgrade this action:** Buy one-time prepaid credits: [1,000 credits for $29](https://api.orbitechllc.com/buy/sbom-shield/starter?src=gh-sbom), [5,000 for $99](https://api.orbitechllc.com/buy/sbom-shield/pro?src=gh-sbom), or [20,000 for $299](https://api.orbitechllc.com/buy/sbom-shield/scale?src=gh-sbom).
+
+**Separate product:** [Supplier Check](https://api.orbitechllc.com/supplier-check) combines sanctions screening, business verification and domain security (when a domain is provided) in one API call. Monthly plans: [1,000 checks for $49/month](https://api.orbitechllc.com/buy/supplier-check/monthly-1000?src=gh-sbom) or [4,000 checks for $149/month](https://api.orbitechllc.com/buy/supplier-check/monthly-4000?src=gh-sbom).
+
+See all APIs and documentation at [https://api.orbitechllc.com](https://api.orbitechllc.com).
+
+Related action: [Orbitech Domain Security Scanner](https://github.com/marketplace/actions/orbitech-domain-security-scanner).
 
 ## Quick start with the free trial
 
@@ -31,7 +43,7 @@ Each GitHub user or organization gets **25 free checks in total**, shared across
 
 The automatic export requires GitHub's **Dependency graph**. If it is off, enable it in your repository under **Settings → Advanced Security** (called **Code security** on some accounts), or supply your own file with `sbom-path`.
 
-## Automatic or supplied SBOM
+## Automatic SBOM export or supplied CycloneDX and SPDX files
 
 When `sbom-path` is empty, the action asks GitHub to export an SPDX 2.3 report using its current asynchronous dependency graph API. GitHub's dependency graph describes the repository's **default branch**, so it may not include dependency changes made only in a pull request or another branch.
 
@@ -212,6 +224,7 @@ Results are informational software outputs. They are not legal, security-certifi
 ## Links
 
 - [API documentation and pricing](https://api.orbitechllc.com)
+- [Orbitech Domain Security Scanner on GitHub Marketplace](https://github.com/marketplace/actions/orbitech-domain-security-scanner)
 - [Privacy policy](https://api.orbitechllc.com/privacy)
 - [Terms of service](https://api.orbitechllc.com/terms)
 

@@ -1,5 +1,5 @@
 name: "Orbitech SBOM Vulnerability and License Check"
-description: "SBOM vulnerability scanner for CycloneDX and SPDX: find CVEs, check license compliance, and measure NTIA completeness."
+description: "NTIA SBOM completeness checks for CycloneDX and SPDX, with CVE and license scans and automatic SBOM export."
 author: "Orbitech LLC"
 branding:
   icon: "shield"
